@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+import static dev.lawrencejohn.todo.utils.TodoMapper.map;
+
 @Service
 public class TodoServiceImpl implements TodoService {
 
@@ -18,27 +20,8 @@ public class TodoServiceImpl implements TodoService {
 
     @Override
     public TodoResponse createTodo(CreateTodoRequest request) {
-        LocalDateTime now = LocalDateTime.now();
-
-        Todo todo = new Todo();
-        todo.setTitle(request.getTitle());
-        todo.setDescription(request.getDescription());
-        todo.setPriority(request.getPriority() == null ? Priority.MEDIUM : request.getPriority());
-        todo.setDueAt(request.getDueAt());
-        todo.setCreatedAt(now);
-        todo.setUpdatedAt(now);
-
-        Todo savedTodo = todoRepository.save(todo);
-
-        TodoResponse response = new TodoResponse();
-        response.setId(savedTodo.getId());
-        response.setTitle(savedTodo.getTitle());
-        response.setDescription(savedTodo.getDescription());
-        response.setStatus(savedTodo.getStatus());
-        response.setPriority(savedTodo.getPriority());
-        response.setDueAt(savedTodo.getDueAt());
-        response.setCreatedAt(savedTodo.getCreatedAt());
-        response.setUpdatedAt(savedTodo.getUpdatedAt());
-        return response;
+        Todo newTodo = map(request);
+        Todo savedTodo = todoRepository.save(newTodo);
+        return map(savedTodo);
     }
 }
