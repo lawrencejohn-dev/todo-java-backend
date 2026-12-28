@@ -44,4 +44,21 @@ class TodoServiceImplTest {
         assertEquals(Priority.HIGH, savedTodo.getPriority());
     }
 
+    @Test
+    public void testThatCreateTodoSDefaultsToMediumPriority() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Todo");
+        request.setDescription("Create my first todo");
+
+        TodoResponse savedTodo = todoService.createTodo(request);
+
+        assertEquals(1, todoRepository.count());
+        assertEquals("Todo", savedTodo.getTitle());
+        assertEquals("Create my first todo", savedTodo.getDescription());
+        assertEquals(TodoStatus.PENDING, savedTodo.getStatus());
+        assertEquals(Priority.MEDIUM, savedTodo.getPriority());
+    }
+
 }
