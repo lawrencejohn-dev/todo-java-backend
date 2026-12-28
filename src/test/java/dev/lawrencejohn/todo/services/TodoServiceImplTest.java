@@ -1,0 +1,47 @@
+package dev.lawrencejohn.todo.services;
+
+import dev.lawrencejohn.todo.data.models.enums.Priority;
+import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
+import dev.lawrencejohn.todo.data.repositories.TodoRepository;
+import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
+import dev.lawrencejohn.todo.dtos.responses.TodoResponse;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+class TodoServiceImplTest {
+
+    @Autowired
+    private TodoRepository todoRepository;
+
+    @Autowired
+    private TodoService todoService;
+
+    @BeforeEach
+    public void setUp() {
+        todoRepository.deleteAll();
+    }
+
+    @Test
+    public void testThatCreateTodoSavesTodoWithDefaultValues() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Todo");
+        request.setDescription("Create my first todo");
+        request.setPriority(Priority.HIGH);
+
+        TodoResponse savedTodo = todoService.createTodo(request);
+
+        assertEquals(1, todoRepository.count());
+        assertEquals("Todo", savedTodo.getTitle());
+        assertEquals("Create my first todo", savedTodo.getDescription());
+        assertEquals(TodoStatus.PENDING, savedTodo.getStatus());
+        assertEquals(Priority.HIGH, savedTodo.getPriority());
+    }
+
+}
