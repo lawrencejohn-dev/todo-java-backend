@@ -32,4 +32,13 @@ public class TodoController {
             return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
         }
     }
+
+    @GetMapping
+    public ResponseEntity<?> getAllTodos() {
+        try {
+            return new ResponseEntity<>(new ApiResponse(true, todoService.getAllTodos()), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
+        }
+    }
 }
