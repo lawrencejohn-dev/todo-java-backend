@@ -295,4 +295,33 @@ class TodoServiceImplTest {
     public void testThatDeleteTodoThrowsExceptionWhenIdDoesNotExist() {
         assertThrows(TodoNotFoundException.class, () -> todoService.deleteTodo("nonexistent-id"));
     }
+
+    @Test
+    public void testThatSearchTodosReturnsMatchingTodos() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest firstRequest = new CreateTodoRequest();
+        firstRequest.setTitle("Learn Spring Boot");
+        firstRequest.setDescription("Create todo using Spring Boot");
+
+        CreateTodoRequest secondRequest = new CreateTodoRequest();
+        secondRequest.setTitle("Avengers Doomsday");
+        secondRequest.setDescription("Watch the full movie");
+
+        todoService.createTodo(firstRequest);
+        todoService.createTodo(secondRequest);
+
+        List<TodoResponse> results = todoService.searchTodos("Spring");
+
+        assertEquals(1, results.size());
+        assertEquals("Learn Spring Boot", results.get(0).getTitle());
+        assertEquals("Create todo using Spring Boot", results.get(0).getDescription());
+    }
+
+    @Test
+    public void testThatSearchTodosReturnsEmptyListWhenNoMatch() {
+        List<TodoResponse> results = todoService.searchTodos("Cooking");
+
+        assertTrue(results.isEmpty());
+    }
 }

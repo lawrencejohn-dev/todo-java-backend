@@ -121,4 +121,24 @@ public class TodoServiceImpl implements TodoService {
 
         todoRepository.delete(todo);
     }
+
+    @Override
+    public List<TodoResponse> searchTodos(String title) {
+        if(title == null || title.isBlank()) {
+            throw new TodoException("Search title is required");
+        }
+
+        String searchTitle = title.trim();
+
+        List<Todo> todos = todoRepository.findByTitleContainingIgnoreCase(searchTitle);
+
+        List<TodoResponse> todoResponses = new ArrayList<>();
+
+        for (Todo todo : todos) {
+            TodoResponse response = map(todo);
+            todoResponses.add(response);
+        }
+
+        return todoResponses;
+    }
 }
