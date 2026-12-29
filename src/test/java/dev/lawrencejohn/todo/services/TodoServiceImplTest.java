@@ -255,6 +255,22 @@ class TodoServiceImplTest {
         assertThrows(TodoNotFoundException.class, () -> todoService.updateTodoStatus("nonexistent-id", TodoStatus.COMPLETED));
     }
 
+    @Test
+    public void testThatCompletedTodoCanBeReopened() {
+        assertEquals(0, todoRepository.count());
 
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Todo");
+        request.setDescription("Create my first todo");
+        request.setPriority(Priority.HIGH);
+
+        TodoResponse savedTodo = todoService.createTodo(request);
+        todoService.updateTodoStatus(savedTodo.getId(), TodoStatus.COMPLETED);
+        TodoResponse reopenedTodo = todoService.updateTodoStatus(savedTodo.getId(), TodoStatus.PENDING);
+
+        assertNull(reopenedTodo.getCompletedAt());
+        assertEquals(TodoStatus.PENDING, reopenedTodo.getStatus());
+
+    }
 
 }
