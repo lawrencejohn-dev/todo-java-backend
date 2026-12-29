@@ -355,4 +355,35 @@ class TodoServiceImplTest {
 
         assertTrue(results.isEmpty());
     }
+
+    @Test
+    public void testThatFilterTodosByPriorityReturnsMatchingTodos() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest firstRequest = new CreateTodoRequest();
+        firstRequest.setTitle("Learn Spring Boot");
+        firstRequest.setDescription("Create todo using Spring Boot");
+        firstRequest.setPriority(Priority.HIGH);
+
+        CreateTodoRequest secondRequest = new CreateTodoRequest();
+        secondRequest.setTitle("Avengers Doomsday");
+        secondRequest.setDescription("Watch the full movie");
+        secondRequest.setPriority(Priority.LOW);
+
+        todoService.createTodo(firstRequest);
+        todoService.createTodo(secondRequest);
+
+        List<TodoResponse> results = todoService.filterTodosByPriority(Priority.HIGH);
+
+        assertEquals(1, results.size());
+        assertEquals("Learn Spring Boot", results.get(0).getTitle());
+        assertEquals("Create todo using Spring Boot", results.get(0).getDescription());
+        assertEquals(Priority.HIGH, results.get(0).getPriority());
+    }
+
+    @Test
+    public void testThatFilterTodosByPriorityReturnsEmptyList() {
+        List<TodoResponse> results = todoService.filterTodosByPriority(Priority.HIGH);
+        assertTrue(results.isEmpty());
+    }
 }

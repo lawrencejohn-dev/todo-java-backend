@@ -1,6 +1,7 @@
 package dev.lawrencejohn.todo.services;
 
 import dev.lawrencejohn.todo.data.models.Todo;
+import dev.lawrencejohn.todo.data.models.enums.Priority;
 import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
 import dev.lawrencejohn.todo.data.repositories.TodoRepository;
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
@@ -149,6 +150,24 @@ public class TodoServiceImpl implements TodoService {
         }
 
         List<Todo> todos = todoRepository.findByStatus(status);
+
+        List<TodoResponse> todoResponses = new ArrayList<>();
+
+        for (Todo todo : todos) {
+            TodoResponse response = map(todo);
+            todoResponses.add(response);
+        }
+
+        return todoResponses;
+    }
+
+    @Override
+    public List<TodoResponse> filterTodosByPriority(Priority priority) {
+        if(priority == null) {
+            throw new TodoException("Priority is required");
+        }
+
+        List<Todo> todos = todoRepository.findByPriority(priority);
 
         List<TodoResponse> todoResponses = new ArrayList<>();
 
