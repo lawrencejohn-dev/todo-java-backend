@@ -1,6 +1,7 @@
 package dev.lawrencejohn.todo.controllers;
 
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
+import dev.lawrencejohn.todo.dtos.requests.UpdateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.ApiResponse;
 import dev.lawrencejohn.todo.services.TodoService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +26,7 @@ public class TodoController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> getTodoById(String id) {
+    public ResponseEntity<?> getTodoById(@PathVariable String id) {
         try {
             return new ResponseEntity<>(new ApiResponse(true, todoService.getTodoById(id)), HttpStatus.OK);
         } catch (Exception e) {
@@ -37,6 +38,15 @@ public class TodoController {
     public ResponseEntity<?> getAllTodos() {
         try {
             return new ResponseEntity<>(new ApiResponse(true, todoService.getAllTodos()), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateTodo(@PathVariable String id, @RequestBody UpdateTodoRequest request) {
+        try {
+            return new ResponseEntity<>(new ApiResponse(true, todoService.updateTodo(id, request)), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
         }

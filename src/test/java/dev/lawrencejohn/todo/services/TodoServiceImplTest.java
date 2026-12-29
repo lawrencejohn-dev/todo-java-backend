@@ -5,6 +5,7 @@ import dev.lawrencejohn.todo.data.models.enums.Priority;
 import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
 import dev.lawrencejohn.todo.data.repositories.TodoRepository;
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
+import dev.lawrencejohn.todo.dtos.requests.UpdateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.TodoResponse;
 import dev.lawrencejohn.todo.exceptions.TodoException;
 import dev.lawrencejohn.todo.exceptions.TodoNotFoundException;
@@ -196,6 +197,39 @@ class TodoServiceImplTest {
 
         assertNotNull(todos);
         assertTrue(todos.isEmpty());
+    }
+
+    @Test
+    public void testThatUpdateTodoUpdatesExistingTodo() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest createRequest = new CreateTodoRequest();
+        createRequest.setTitle("Todo");
+        createRequest.setDescription("Create my first todo");
+        createRequest.setPriority(Priority.LOW);
+
+        TodoResponse savedTodo = todoService.createTodo(createRequest);
+
+        UpdateTodoRequest updateRequest = new UpdateTodoRequest();
+        updateRequest.setTitle("Update my todo");
+        updateRequest.setDescription("Update my description");
+        updateRequest.setPriority(Priority.HIGH);
+
+        TodoResponse updatedTodo = todoService.updateTodo(savedTodo.getId(), updateRequest);
+
+        assertEquals("Update my todo", updatedTodo.getTitle());
+        assertEquals("Update my description", updatedTodo.getDescription());
+        assertEquals(Priority.HIGH, updatedTodo.getPriority());
+        assertEquals(savedTodo.getId(), updatedTodo.getId());
+
+    }
+
+    @Test
+    public void testThatUpdateTodoThrowsExceptionWhenIdDoesNotExist() {
+        UpdateTodoRequest request = new UpdateTodoRequest();
+        request.setTitle("Updated todo title");
+        request.setDescription("Updated todo description");
+        assertThrows(TodoNotFoundException.class, () -> todoService.updateTodo("nonexistent-id", request));
     }
 
 }

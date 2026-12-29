@@ -1,6 +1,7 @@
 package dev.lawrencejohn.todo.services;
 
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
+import dev.lawrencejohn.todo.dtos.requests.UpdateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.TodoResponse;
 import org.springframework.stereotype.Service;
 
@@ -15,4 +16,5 @@ public interface TodoService {
 
     List<TodoResponse> getAllTodos();
 
+    TodoResponse updateTodo(String id, UpdateTodoRequest updateRequest);
 }
