@@ -1,5 +1,6 @@
 package dev.lawrencejohn.todo.controllers;
 
+import dev.lawrencejohn.todo.data.models.enums.Priority;
 import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
 import dev.lawrencejohn.todo.dtos.requests.UpdateTodoRequest;
@@ -85,6 +86,15 @@ public class TodoController {
     public ResponseEntity<?> filterTodosByStatus(@RequestParam TodoStatus status) {
         try {
             return new ResponseEntity<>(new ApiResponse(true, todoService.filterTodosByStatus(status)), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @GetMapping("/filter/priority")
+    public ResponseEntity<?> filterTodosByPriority(@RequestParam Priority priority) {
+        try {
+            return new ResponseEntity<>(new ApiResponse(true, todoService.filterTodosByPriority(priority)), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
         }
