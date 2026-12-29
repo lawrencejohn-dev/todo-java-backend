@@ -250,4 +250,11 @@ class TodoServiceImplTest {
         assertNotNull(updatedTodo.getCompletedAt());
     }
 
+    @Test
+    public void testThatUpdateTodoStatusThrowsExceptionWhenIdDoesNotExist() {
+        assertThrows(TodoNotFoundException.class, () -> todoService.updateTodoStatus("nonexistent-id", TodoStatus.COMPLETED));
+    }
+
+
+
 }
