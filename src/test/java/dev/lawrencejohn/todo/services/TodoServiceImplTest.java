@@ -337,7 +337,7 @@ class TodoServiceImplTest {
         secondRequest.setTitle("Avengers Doomsday");
         secondRequest.setDescription("Watch the full movie");
 
-        TodoResponse firstTodo = todoService.createTodo(firstRequest);
+        todoService.createTodo(firstRequest);
         TodoResponse secondTodo = todoService.createTodo(secondRequest);
 
         todoService.updateTodoStatus(secondTodo.getId(), TodoStatus.COMPLETED);
