@@ -140,4 +140,24 @@ class TodoServiceImplTest {
         assertEquals(0, todoRepository.count());
     }
 
+    @Test
+    public void testThatGetTodoByIdReturnsCorrectTodo() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Todo");
+        request.setDescription("Create my first todo");
+        request.setPriority(Priority.HIGH);
+
+        TodoResponse savedTodo = todoService.createTodo(request);
+
+        TodoResponse foundTodo = todoService.getTodoById(savedTodo.getId());
+
+        assertNotNull(foundTodo);
+        assertEquals(savedTodo.getId(), foundTodo.getId());
+        assertEquals("Todo", foundTodo.getTitle());
+        assertEquals("Create my first todo", foundTodo.getDescription());
+        assertEquals(Priority.HIGH, foundTodo.getPriority());
+    }
+
 }

@@ -8,4 +8,6 @@ import org.springframework.stereotype.Service;
 public interface TodoService {
 
     TodoResponse createTodo(CreateTodoRequest request);
+
+    TodoResponse getTodoById(String id);
 }
