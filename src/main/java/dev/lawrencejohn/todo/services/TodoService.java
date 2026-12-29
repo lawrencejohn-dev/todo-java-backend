@@ -24,4 +24,6 @@ public interface TodoService {
     void deleteTodo(String id);
 
     List<TodoResponse> searchTodos(String title);
+
+    List<TodoResponse> filterTodosByStatus(TodoStatus status);
 }

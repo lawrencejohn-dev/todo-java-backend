@@ -80,4 +80,13 @@ public class TodoController {
             return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
         }
     }
+
+    @GetMapping("/filter/status")
+    public ResponseEntity<?> filterTodosByStatus(@RequestParam TodoStatus status) {
+        try {
+            return new ResponseEntity<>(new ApiResponse(true, todoService.filterTodosByStatus(status)), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
+        }
+    }
 }

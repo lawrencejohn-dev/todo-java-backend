@@ -141,4 +141,22 @@ public class TodoServiceImpl implements TodoService {
 
         return todoResponses;
     }
+
+    @Override
+    public List<TodoResponse> filterTodosByStatus(TodoStatus status) {
+        if(status == null) {
+            throw new TodoException("Status is required");
+        }
+
+        List<Todo> todos = todoRepository.findByStatus(status);
+
+        List<TodoResponse> todoResponses = new ArrayList<>();
+
+        for (Todo todo : todos) {
+            TodoResponse response = map(todo);
+            todoResponses.add(response);
+        }
+
+        return todoResponses;
+    }
 }
