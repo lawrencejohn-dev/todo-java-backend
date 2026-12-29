@@ -1,10 +1,12 @@
 package dev.lawrencejohn.todo.services;
 
 import dev.lawrencejohn.todo.data.models.Todo;
+import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
 import dev.lawrencejohn.todo.data.repositories.TodoRepository;
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
 import dev.lawrencejohn.todo.dtos.requests.UpdateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.TodoResponse;
+import dev.lawrencejohn.todo.exceptions.TodoException;
 import dev.lawrencejohn.todo.exceptions.TodoNotFoundException;
 import dev.lawrencejohn.todo.validator.TodoRequestValidator;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,5 +78,34 @@ public class TodoServiceImpl implements TodoService {
         Todo updatedTodo = todoRepository.save(todo);
 
         return map(updatedTodo);
+    }
+
+    @Override
+    public TodoResponse updateTodoStatus(String id, TodoStatus todoStatus) {
+        if(todoStatus == null) {
+            throw new TodoException("Status is required");
+        }
+
+        Optional <Todo> optionalTodo = todoRepository.findById(id);
+
+        if(optionalTodo.isEmpty()) {
+            throw new TodoNotFoundException("Todo not found with ID: " + id);
+        }
+        Todo todo = optionalTodo.get();
+
+        LocalDateTime now = LocalDateTime.now();
+
+        if(todoStatus == TodoStatus.COMPLETED) {
+            if(todo.getStatus() != TodoStatus.COMPLETED) {
+                todo.setCompletedAt(now);
+            }
+        } else {
+            todo.setCompletedAt(null);
+        }
+
+        todo.setStatus(todoStatus);
+        todo.setUpdatedAt(now);
+
+        return map(todoRepository.save(todo));
     }
 }

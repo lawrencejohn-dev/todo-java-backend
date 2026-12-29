@@ -1,5 +1,6 @@
 package dev.lawrencejohn.todo.services;
 
+import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
 import dev.lawrencejohn.todo.dtos.requests.UpdateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.TodoResponse;
@@ -17,4 +18,6 @@ public interface TodoService {
     List<TodoResponse> getAllTodos();
 
     TodoResponse updateTodo(String id, UpdateTodoRequest updateRequest);
+
+    TodoResponse updateTodoStatus(String id, TodoStatus todoStatus);
 }

@@ -32,6 +32,7 @@ public class TodoMapper {
         response.setDueAt(savedTodo.getDueAt());
         response.setCreatedAt(savedTodo.getCreatedAt());
         response.setUpdatedAt(savedTodo.getUpdatedAt());
+        response.setCompletedAt(savedTodo.getCompletedAt());
         return response;
     }
 }
