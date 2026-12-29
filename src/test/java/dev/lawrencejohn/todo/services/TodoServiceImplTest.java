@@ -1,5 +1,6 @@
 package dev.lawrencejohn.todo.services;
 
+import dev.lawrencejohn.todo.data.models.Todo;
 import dev.lawrencejohn.todo.data.models.enums.Priority;
 import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
 import dev.lawrencejohn.todo.data.repositories.TodoRepository;
@@ -59,6 +60,41 @@ class TodoServiceImplTest {
         assertEquals("Create my first todo", savedTodo.getDescription());
         assertEquals(TodoStatus.PENDING, savedTodo.getStatus());
         assertEquals(Priority.MEDIUM, savedTodo.getPriority());
+    }
+
+    @Test
+    public void testCreateTodoSavesTodoInMongoDB() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Read a book");
+        request.setDescription("Read 20 pages");
+
+        TodoResponse response = todoService.createTodo(request);
+
+        assertNotNull(response.getId());
+
+        Todo savedTodo = todoRepository.findById(response.getId()).get();
+
+        assertEquals("Read a book", savedTodo.getTitle());
+        assertEquals("Read 20 pages", savedTodo.getDescription());
+        assertEquals(TodoStatus.PENDING, savedTodo.getStatus());
+    }
+
+    @Test
+    public void testThatCreateTodoSetsTheTime() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Todo");
+        request.setDescription("Create my first todo");
+
+        TodoResponse savedTodo = todoService.createTodo(request);
+
+        assertEquals(1, todoRepository.count());
+        assertNotNull(savedTodo.getCreatedAt());
+        assertNotNull(savedTodo.getUpdatedAt());
+        assertNull(savedTodo.getCompletedAt());
     }
 
 }
