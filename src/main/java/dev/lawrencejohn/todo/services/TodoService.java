@@ -4,10 +4,15 @@ import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.TodoResponse;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public interface TodoService {
 
     TodoResponse createTodo(CreateTodoRequest request);
 
     TodoResponse getTodoById(String id);
+
+    List<TodoResponse> getAllTodos();
+
 }

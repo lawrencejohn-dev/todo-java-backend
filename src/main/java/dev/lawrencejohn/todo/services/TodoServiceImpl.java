@@ -9,6 +9,8 @@ import dev.lawrencejohn.todo.validator.TodoRequestValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static dev.lawrencejohn.todo.utils.TodoMapper.map;
@@ -38,5 +40,18 @@ public class TodoServiceImpl implements TodoService {
         Todo todo = optionalTodo.get();
 
         return map(todo);
+    }
+
+    @Override
+    public List<TodoResponse> getAllTodos() {
+        List<Todo> todos = todoRepository.findAll();
+
+        List<TodoResponse> todoResponses = new ArrayList<>();
+
+        for(Todo todo : todos) {
+            TodoResponse response = map(todo);
+            todoResponses.add(response);
+        }
+        return todoResponses;
     }
 }

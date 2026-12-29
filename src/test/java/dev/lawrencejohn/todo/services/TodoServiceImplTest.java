@@ -13,6 +13,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
@@ -164,6 +166,36 @@ class TodoServiceImplTest {
     @Test
     public void testThatGetTodoByIdThrowsExceptionWhenIdDoesNotExist() {
         assertThrows(TodoNotFoundException.class, ()-> todoService.getTodoById("wrong-id"));
+    }
+
+    @Test
+    public void testThatGetAllTodosReturnsAllTodos() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest firstRequest = new CreateTodoRequest();
+        firstRequest.setTitle("Todo");
+        firstRequest.setDescription("Create my first todo");
+        firstRequest.setPriority(Priority.HIGH);
+
+        CreateTodoRequest secondRequest = new CreateTodoRequest();
+        secondRequest.setTitle("Todo");
+        secondRequest.setDescription("Create my second todo");
+        secondRequest.setPriority(Priority.HIGH);
+
+        todoService.createTodo(firstRequest);
+        todoService.createTodo(secondRequest);
+
+        List<TodoResponse> todos = todoService.getAllTodos();
+
+        assertEquals(2, todos.size());
+    }
+
+    @Test
+    public void testThatGetAllTodosReturnsEmptyListWhenItIsEmpty() {
+        List<TodoResponse> todos = todoService.getAllTodos();
+
+        assertNotNull(todos);
+        assertTrue(todos.isEmpty());
     }
 
 }
