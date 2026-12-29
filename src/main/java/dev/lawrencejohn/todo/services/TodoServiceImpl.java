@@ -108,4 +108,17 @@ public class TodoServiceImpl implements TodoService {
 
         return map(todoRepository.save(todo));
     }
+
+    @Override
+    public void deleteTodo(String id) {
+        Optional<Todo> optionalTodo = todoRepository.findById(id);
+
+        if(optionalTodo.isEmpty()) {
+            throw new TodoNotFoundException("Todo not found with ID: " + id);
+        }
+
+        Todo todo = optionalTodo.get();
+
+        todoRepository.delete(todo);
+    }
 }

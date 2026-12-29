@@ -20,4 +20,6 @@ public interface TodoService {
     TodoResponse updateTodo(String id, UpdateTodoRequest updateRequest);
 
     TodoResponse updateTodoStatus(String id, TodoStatus todoStatus);
+
+    void deleteTodo(String id);
 }

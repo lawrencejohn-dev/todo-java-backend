@@ -273,4 +273,26 @@ class TodoServiceImplTest {
 
     }
 
+    @Test
+    public void testThatDeleteTodoRemovesTodo() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Todo");
+        request.setDescription("Create my first todo");
+        request.setPriority(Priority.HIGH);
+
+        TodoResponse savedTodo = todoService.createTodo(request);
+
+        assertTrue(todoRepository.existsById(savedTodo.getId()));
+
+        todoService.deleteTodo(savedTodo.getId());
+
+        assertFalse(todoRepository.existsById(savedTodo.getId()));
+    }
+
+    @Test
+    public void testThatDeleteTodoThrowsExceptionWhenIdDoesNotExist() {
+        assertThrows(TodoNotFoundException.class, () -> todoService.deleteTodo("nonexistent-id"));
+    }
 }
