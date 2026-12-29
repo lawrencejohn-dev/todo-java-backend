@@ -104,8 +104,40 @@ class TodoServiceImplTest {
 
         CreateTodoRequest request = new CreateTodoRequest();
         request.setTitle(" ");
-
         assertThrows(TodoException.class, ()-> todoService.createTodo(request));
+        assertEquals(0, todoRepository.count());
+    }
+
+    @Test
+    public void testThatCreateTodoRejectsNullTitle() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle(null);
+        assertThrows(TodoException.class, ()-> todoService.createTodo(request));
+        assertEquals(0, todoRepository.count());
+    }
+
+    @Test
+    public void testThatCreateTodoRejectsEmptyDescription() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Todo");
+        request.setDescription(" ");
+        assertThrows(TodoException.class, ()-> todoService.createTodo(request));
+        assertEquals(0, todoRepository.count());
+    }
+
+    @Test
+    public void testThatCreateTodoRejectsNullDescription() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle("Todo");
+        request.setDescription(null);
+        assertThrows(TodoException.class, ()-> todoService.createTodo(request));
+        assertEquals(0, todoRepository.count());
     }
 
 }
