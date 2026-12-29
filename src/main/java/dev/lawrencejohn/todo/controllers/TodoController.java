@@ -1,5 +1,6 @@
 package dev.lawrencejohn.todo.controllers;
 
+import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
 import dev.lawrencejohn.todo.dtos.requests.UpdateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.ApiResponse;
@@ -47,6 +48,15 @@ public class TodoController {
     public ResponseEntity<?> updateTodo(@PathVariable String id, @RequestBody UpdateTodoRequest request) {
         try {
             return new ResponseEntity<>(new ApiResponse(true, todoService.updateTodo(id, request)), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<?> updateTodoStatus(@PathVariable String id, @RequestParam TodoStatus status) {
+        try {
+            return new ResponseEntity<>(new ApiResponse(true, todoService.updateTodoStatus(id, status)), HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
         }
