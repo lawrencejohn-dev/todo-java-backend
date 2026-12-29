@@ -7,6 +7,7 @@ import dev.lawrencejohn.todo.data.repositories.TodoRepository;
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.TodoResponse;
 import dev.lawrencejohn.todo.exceptions.TodoException;
+import dev.lawrencejohn.todo.exceptions.TodoNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -158,6 +159,11 @@ class TodoServiceImplTest {
         assertEquals("Todo", foundTodo.getTitle());
         assertEquals("Create my first todo", foundTodo.getDescription());
         assertEquals(Priority.HIGH, foundTodo.getPriority());
+    }
+
+    @Test
+    public void testThatGetTodoByIdThrowsExceptionWhenIdDoesNotExist() {
+        assertThrows(TodoNotFoundException.class, ()-> todoService.getTodoById("wrong-id"));
     }
 
 }
