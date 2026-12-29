@@ -6,6 +6,7 @@ import dev.lawrencejohn.todo.data.models.enums.TodoStatus;
 import dev.lawrencejohn.todo.data.repositories.TodoRepository;
 import dev.lawrencejohn.todo.dtos.requests.CreateTodoRequest;
 import dev.lawrencejohn.todo.dtos.responses.TodoResponse;
+import dev.lawrencejohn.todo.exceptions.TodoException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -95,6 +96,16 @@ class TodoServiceImplTest {
         assertNotNull(savedTodo.getCreatedAt());
         assertNotNull(savedTodo.getUpdatedAt());
         assertNull(savedTodo.getCompletedAt());
+    }
+
+    @Test
+    public void testThatCreateTodoRejectsEmptyTitle() {
+        assertEquals(0, todoRepository.count());
+
+        CreateTodoRequest request = new CreateTodoRequest();
+        request.setTitle(" ");
+
+        assertThrows(TodoException.class, ()-> todoService.createTodo(request));
     }
 
 }
