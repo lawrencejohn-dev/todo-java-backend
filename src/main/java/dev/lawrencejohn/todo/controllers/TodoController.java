@@ -71,4 +71,13 @@ public class TodoController {
             return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
         }
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<?> searchTodos(@RequestParam String title) {
+        try {
+            return new ResponseEntity<>(new ApiResponse(true, todoService.searchTodos(title)), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(new ApiResponse(false, e.getMessage()), HttpStatus.BAD_REQUEST);
+        }
+    }
 }
